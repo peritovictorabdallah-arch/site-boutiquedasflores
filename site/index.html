@@ -61,7 +61,7 @@ h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:0;overflow:hidden;background:rgba(255,252,244,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .card .ph{aspect-ratio:1/1;display:grid;place-items:center;font:400 64px "Pinyon Script",cursive;color:var(--goldl);background:linear-gradient(160deg,rgba(243,221,207,.38),rgba(242,230,204,.26))}
 .card div.b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:22px}.card p{margin:0;font-size:15px;color:var(--mut);flex:1}
+.card h3{font-size:22px}.card p{margin:0;font-size:15px;color:var(--mut);flex:1;line-clamp:2}
 .price{font-weight:700;color:var(--gold)}
 .card .btn{margin-top:8px;text-align:center;padding:10px}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -104,24 +104,104 @@ details p{margin:10px 0 0;color:var(--mut);max-width:70ch}
 footer{background:var(--bg2);border-top:1px solid var(--line);padding:48px 0 32px;font-size:15px}
 footer .cols p{font-size:15px}footer address{font-style:normal;color:var(--mut)}
 .fine{margin-top:28px;color:var(--mut);font-size:13px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:36px 0}.crest{order:-1;width:240px}nav{display:none}header .btn{margin-left:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Nova capa principal da Boutique das Flores */
+body>header{display:none}
+.landing{
+position:relative!important;
+inset:auto;
+width:100%;
+height:100svh!important;
+min-height:600px!important;
+display:grid;
+grid-template-columns:minmax(0,50%) minmax(0,50%);
+background:#fafaf8;
+overflow:hidden;
+}
+.landing-gallery{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:#e9e1d3}
+.landing-slide{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.015);transition:opacity 1.2s ease,transform 6s ease;pointer-events:none}
+.landing-slide.is-active{opacity:1;transform:scale(1)}
+.landing-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.landing-counter{display:none!important}
+.landing-panel{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 7%;text-align:center;background:#fafaf8;color:#35544f}
+.landing-logo{width:min(360px,62%);height:auto;max-height:210px;object-fit:contain;margin:0 0 24px}
+.landing-subtitle{font:400 clamp(20px,1.8vw,30px)/1.35 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#9a742f;margin:0 0 38px}
+.landing-subtitle span{display:block;font-size:.58em;letter-spacing:.38em;margin-top:12px}
+.landing-nav{width:100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:18px;font:600 10px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#35544f}
+.landing-nav a{text-decoration:none;white-space:nowrap;transition:color .25s ease}
+.landing-nav a:hover{color:#9a742f}
+.landing-social{display:flex;align-items:center;gap:8px;margin-left:0}
+.landing-social a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#35544f;transition:transform .25s ease}
+.landing-social a:hover{transform:translateY(-2px)}
+.landing-social svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:760px){
+.landing{height:100svh!important;min-height:600px!important;grid-template-columns:1fr;grid-template-rows:52% 48%}
+.landing-gallery{height:100%;min-height:0}
+.landing-panel{height:100%;padding:24px 16px}
+.landing-logo{width:min(230px,58%);max-height:110px;margin-bottom:12px}
+.landing-subtitle{font-size:16px;margin-bottom:18px}
+.landing-subtitle span{font-size:.62em;letter-spacing:.25em;margin-top:8px}
+.landing-nav{flex-wrap:wrap;gap:10px 14px;font-size:9px}
+.landing-social{width:100%;justify-content:center}
+}
+
+/* Garante o formato exato da referência em telas desktop */
+body{overflow:hidden}
+.landing{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;min-height:100vh!important}
+@media(max-width:760px){body{overflow:auto}.landing{position:relative!important;inset:auto!important;width:100%!important;height:100svh!important;min-height:600px!important}}
+/* Correção definitiva das bordas da capa */
+:root{padding:0!important}
+html,body{width:100vw!important;height:100vh!important;min-width:100vw!important;min-height:100vh!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body>#topo,main#topo{width:100vw!important;height:100vh!important;min-height:100vh!important;margin:0!important;padding:0!important}
+.landing{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;height:100vh!important;min-height:100vh!important;margin:0!important;padding:0!important}
+.landing-gallery,.landing-panel{height:100vh!important;min-height:100vh!important;margin:0!important}
+@media(max-width:760px){html,body{overflow:auto!important}.landing{position:absolute!important;height:100svh!important;min-height:600px!important}.landing-gallery,.landing-panel{height:100%!important;min-height:0!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <img class="logo" src="assets/logo.jpg" alt="Logo da Boutique das Flores, floricultura em Juiz de Fora" width="56" height="56">
 <a class="brand" href="#topo">Boutique das Flores</a>
-<nav aria-label="Principal"><a href="#produtos">Produtos</a><a href="#ocasioes">Ocasiões</a><a href="#entrega">Entrega</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Principal"><a href="produtos.html">Produtos</a><a href="ocasioes.html">Ocasiões</a><a href="entregas.html">Entregas</a><a href="contato.html">Contato</a></nav>
 <a class="btn wa" href="#">Pedir no WhatsApp</a>
 </div></header>
 
 <main id="topo">
+<section class="landing" aria-label="Página inicial da Boutique das Flores">
+  <div class="landing-gallery" aria-live="off">
+    <figure class="landing-slide is-active"><img src="assets/produto-01.jpg" alt="Buquê de rosas azuis da Boutique das Flores"></figure>
+    <figure class="landing-slide"><img src="assets/produto-02.jpg" alt="Buquê floral delicado da Boutique das Flores"></figure>
+    <figure class="landing-slide"><img src="assets/produto-03.jpg" alt="Arranjo floral elegante da Boutique das Flores"></figure>
+    <figure class="landing-slide"><img src="assets/produto-04.jpg" alt="Flores especiais da Boutique das Flores"></figure>
+    <figure class="landing-slide"><img src="assets/produto-05.jpg" alt="Presente floral da Boutique das Flores"></figure>
+    <figure class="landing-slide"><img src="assets/produto-06.jpg" alt="Buquê vermelho da Boutique das Flores"></figure>
+    <div class="landing-counter"><span id="landingCurrent">01</span><i></i><span>06</span></div>
+  </div>
+
+  <div class="landing-panel">
+    <img class="landing-logo" src="assets/logo.jpg" alt="Boutique das Flores">
+    <p class="landing-subtitle">Flores e presentes<span>para todos os momentos</span></p>
+    <nav class="landing-nav" aria-label="Navegação principal">
+      <a href="produtos.html">Produtos</a>
+      <a href="ocasioes.html">Ocasiões</a>
+      <a href="entregas.html">Entregas</a>
+      <a href="contato.html">Contato</a>
+      <div class="landing-social">
+        <a href="https://www.instagram.com/boutiquedasfloresjf" target="_blank" rel="noopener" aria-label="Instagram da Boutique das Flores">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+        </a>
+        <a class="wa" href="#" aria-label="WhatsApp da Boutique das Flores">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.55 0 .23 5.32.23 11.84c0 2.09.55 4.13 1.59 5.93L.14 24l6.37-1.67a11.83 11.83 0 0 0 5.56 1.42h.01c6.52 0 11.84-5.32 11.84-11.84 0-3.16-1.23-6.13-3.4-8.43Zm-8.44 18.21h-.01a9.84 9.84 0 0 1-5.02-1.38l-.36-.21-3.78.99 1.01-3.69-.24-.38a9.82 9.82 0 0 1-1.51-5.18 9.85 9.85 0 0 1 9.86-9.84 9.8 9.8 0 0 1 6.97 2.89 9.78 9.78 0 0 1 2.89 6.98 9.86 9.86 0 0 1-9.81 9.82Zm5.4-7.38c-.29-.15-1.74-.86-2.01-.96-.27-.1-.47-.15-.67.15-.2.29-.77.96-.94 1.16-.17.2-.35.22-.64.07-.29-.15-1.24-.46-2.36-1.46a8.85 8.85 0 0 1-1.64-2.03c-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.74-.71 1.99-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.56-.35Z"/></svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+</section>
+
 <div class="wrap hero">
 <div>
 <div class="script" aria-hidden="true">Flores &amp; presentes</div><h1>Floricultura em Juiz de Fora para presentear com delicadeza</h1>
 <p>Na Boutique das Flores, cada buquê, vaso e cesta é montado à mão com flores frescas selecionadas. Entregamos no mesmo dia em toda a cidade, com cartão personalizado e embalagem de presente.</p>
-<div class="cta"><a class="btn wa" href="#">Fazer pedido agora</a><a class="btn alt" href="#produtos">Ver produtos</a></div>
+<div class="cta"><a class="btn wa" href="#">Fazer pedido agora</a><a class="btn alt" href="produtos.html">Ver produtos</a></div>
 </div>
 <div class="crest"><img src="assets/logo.jpg" alt="Boutique das Flores – Flores e presentes em Juiz de Fora" width="380" height="380"></div>
 </div>
@@ -195,8 +275,13 @@ footer .cols p{font-size:15px}footer address{font-style:normal;color:var(--mut)}
 </div></footer>
 
 <script>
+// A página inicial contém somente a capa e os links para as páginas independentes.
+document.querySelectorAll("main#topo > :not(.landing)").forEach(el=>el.remove());
+const oldFooter=document.querySelector("body > footer");if(oldFooter)oldFooter.remove();
 // EDITE AQUI: número do WhatsApp (55 + DDD + número, só dígitos)
 const WHATSAPP="5532935001427";
+document.querySelectorAll(".landing-panel a.wa").forEach(a=>{a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Olá! Vim pelo site da Boutique das Flores.");a.target="_blank";a.rel="noopener"});
+if(false){
 const P0=[
 ["Buquê Rosas Vermelhas","buques","🌹","12 rosas colombianas com folhagem e papel de presente.","R$ 189"],
 ["Buquê Campo Delicado","buques","💐","Flores do campo em tons suaves, ideal para agradecer.","R$ 149"],
@@ -291,6 +376,22 @@ function play(){clearInterval(tm);if(matchMedia("(prefers-reduced-motion:reduce)
 bn.onmouseenter=bn.onfocusin=()=>clearInterval(tm);bn.onmouseleave=bn.onfocusout=play;
 bn.querySelector(".prev").onclick=()=>go(cur-1);bn.querySelector(".next").onclick=()=>go(cur+1);
 go(0);play();
+}
+(function(){
+const slides=[...document.querySelectorAll(".landing-slide")];
+const counter=document.getElementById("landingCurrent");
+if(!slides.length)return;
+let current=0;
+function show(next){
+slides[current].classList.remove("is-active");
+current=(next+slides.length)%slides.length;
+slides[current].classList.add("is-active");
+if(counter)counter.textContent=String(current+1).padStart(2,"0");
+}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+setInterval(()=>show(current+1),4500);
+}
+})();
 (function(){
 const hero=document.querySelector(".hero"),crest=document.querySelector(".crest");if(!hero||!crest)return;
 const cv=document.createElement("canvas");cv.className="fx";cv.setAttribute("aria-hidden","true");hero.prepend(cv);
